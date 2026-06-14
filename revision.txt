@@ -1,6 +1,5 @@
 buatkan file revision.md berdasarkan plan berikut ini:
-ada beberapa revisi:
-    - pada section new arrival ukuran card samakan dengan section 'What Everyone’s Wearing' di semua ukuran layar
-    - pada komponen product card jika ada beberapa item yang memiliki nama panjang maka card yang lain akan menyisakan banyak ruang hitam kosong. berikan saran untuk handle case seperti ini
+modal quick view product tidak sepenuhnya berada di top of componen, masih terhalang header
+button close atau X kurang jelas 
 
 Buatkan langkah-langkahnya dengan sangat detail dan sangat jelas karena akan di implementasikan oleh junior developer atau model AI yang murah.

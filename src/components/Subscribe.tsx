@@ -1,27 +1,42 @@
-import { useState } from 'react'
-import { motion } from 'motion/react'
-import { ASSETS } from '#/lib/assets'
+import { useState } from "react";
+import { motion } from "motion/react";
+import { ASSETS } from "#/lib/assets";
+import ActionButton from "./ui/ActionButton";
 
 export default function Subscribe() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState("");
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    alert(`Subscribed: ${email}`)
-    setEmail('')
-  }
+    e.preventDefault();
+    alert(`Subscribed: ${email}`);
+    setEmail("");
+  };
 
   const socialLinks = [
-    { name: 'Instagram', icon: ASSETS.subscribe.instagram, url: 'https://instagram.com' },
-    { name: 'TikTok', icon: ASSETS.subscribe.tiktok, url: 'https://tiktok.com' },
-    { name: 'Facebook', icon: ASSETS.subscribe.facebook, url: 'https://facebook.com' },
-    { name: 'X', icon: ASSETS.subscribe.x, url: 'https://x.com' }
-  ]
+    {
+      name: "Instagram",
+      icon: ASSETS.subscribe.instagram,
+      url: "https://instagram.com",
+    },
+    {
+      name: "TikTok",
+      icon: ASSETS.subscribe.tiktok,
+      url: "https://tiktok.com",
+    },
+    {
+      name: "Facebook",
+      icon: ASSETS.subscribe.facebook,
+      url: "https://facebook.com",
+    },
+    { name: "X", icon: ASSETS.subscribe.x, url: "https://x.com" },
+  ];
 
   return (
-    <section className="relative w-full min-h-screen bg-[#1f1f1f] text-[#fbfbfb] py-20 flex items-center overflow-hidden" id="subscribe">
+    <section
+      className="relative w-full min-h-screen bg-[#1f1f1f] text-[#fbfbfb] py-20 flex items-center overflow-hidden"
+      id="subscribe"
+    >
       <div className="w-full max-w-[1728px] mx-auto px-6 md:px-[54px] flex flex-col lg:flex-row gap-16 items-center">
-        
         {/* Left Side: Collage (Hidden on Mobile, Visible on lg+) */}
         <div className="hidden lg:flex flex-1 items-end gap-6 h-[600px] xl:h-[750px] relative w-full">
           {/* Small images stacked vertically on the left */}
@@ -33,7 +48,11 @@ export default function Subscribe() {
               transition={{ duration: 0.8 }}
               className="aspect-square w-full rounded-[2px] overflow-hidden rotate-180"
             >
-              <img src={ASSETS.subscribe.collage1} alt="" className="w-full h-full object-cover scale-y-[-1]" />
+              <img
+                src={ASSETS.subscribe.collage1}
+                alt=""
+                className="w-full h-full object-cover scale-y-[-1]"
+              />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -42,10 +61,14 @@ export default function Subscribe() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="aspect-square w-full rounded-[2px] overflow-hidden rotate-180"
             >
-              <img src={ASSETS.subscribe.collage2} alt="" className="w-full h-full object-cover scale-y-[-1]" />
+              <img
+                src={ASSETS.subscribe.collage2}
+                alt=""
+                className="w-full h-full object-cover scale-y-[-1]"
+              />
             </motion.div>
           </div>
-          
+
           {/* Large main image on the right of the collage */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -54,7 +77,11 @@ export default function Subscribe() {
             transition={{ duration: 1 }}
             className="flex-1 h-full rounded-[2px] overflow-hidden"
           >
-            <img src={ASSETS.subscribe.collage3} alt="" className="w-full h-full object-cover" />
+            <img
+              src={ASSETS.subscribe.collage3}
+              alt=""
+              className="w-full h-full object-cover"
+            />
           </motion.div>
         </div>
 
@@ -69,7 +96,9 @@ export default function Subscribe() {
             className="font-sans font-medium text-4xl md:text-6xl xl:text-[80px] uppercase leading-tight tracking-wide mb-6"
           >
             <h2>Get 10% Off</h2>
-            <h2 className="text-right lg:text-left text-neutral-400">Your First Order</h2>
+            <h2 className="text-right lg:text-left text-neutral-400">
+              Your First Order
+            </h2>
           </motion.div>
 
           {/* Description */}
@@ -102,18 +131,14 @@ export default function Subscribe() {
                 className="w-full bg-transparent border-none outline-none font-sans font-medium text-lg md:text-2xl text-[#fbfbfb] placeholder-neutral-500 lowercase"
               />
             </div>
-            
-            <button
-              type="submit"
-              className="inline-flex items-center gap-4 px-[30px] py-[15px] border border-[#fbfbfb] rounded-[2px] font-sans font-medium text-base md:text-xl text-[#fbfbfb] hover:bg-[#fbfbfb] hover:text-[#1f1f1f] transition-all group duration-300 cursor-pointer"
-            >
-              <span>Submit</span>
-              <img
-                src={ASSETS.subscribe.arrowRight}
-                alt="Arrow"
-                className="w-4 h-4 object-contain rotate-90 invert-0 group-hover:translate-x-1.5 transition-transform"
-              />
-            </button>
+
+            <ActionButton
+              label="Submit"
+              variant="light"
+              iconSrc={ASSETS.subscribe.arrowRight}
+              iconRotation="rotate-90"
+              hoverTranslate="x"
+            />
           </motion.form>
 
           {/* Social Links */}
@@ -137,14 +162,17 @@ export default function Subscribe() {
                   className="w-[50px] h-[50px] md:w-[60px] md:h-[60px] bg-[#1a191d] rounded-full flex items-center justify-center p-3.5 hover:bg-neutral-800 transition-colors duration-300"
                   aria-label={soc.name}
                 >
-                  <img src={soc.icon} alt={soc.name} className="w-full h-full object-contain invert-0" />
+                  <img
+                    src={soc.icon}
+                    alt={soc.name}
+                    className="w-full h-full object-contain invert-0"
+                  />
                 </a>
               ))}
             </div>
           </motion.div>
         </div>
-
       </div>
     </section>
-  )
+  );
 }

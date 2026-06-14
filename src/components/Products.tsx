@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ASSETS } from '#/lib/assets'
 import ProductCard from './ProductCard'
+import ActionButton from './ui/ActionButton'
 
 export default function Products() {
   const products = [
@@ -45,17 +46,14 @@ export default function Products() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mt-12"
         >
-          <a
+          <ActionButton
+            label="All Products"
             href="#new-arrival"
-            className="inline-flex items-center gap-4 px-[30px] py-[15px] border border-[#1f1f1f] rounded-[2px] font-sans font-medium text-base md:text-xl text-[#1f1f1f] hover:bg-[#1f1f1f] hover:text-[#fbfbfb] transition-all group duration-300"
-          >
-            <span>All Products</span>
-            <img
-              src={ASSETS.newArrival.arrowRight}
-              alt="Arrow Right"
-              className="w-4 h-4 object-contain rotate-180 group-hover:translate-y-1.5 transition-transform"
-            />
-          </a>
+            iconSrc={ASSETS.newArrival.arrowRight}
+            variant="dark"
+            iconRotation="rotate-180"
+            hoverTranslate="y"
+          />
         </motion.div>
       </div>
     </section>

@@ -1,25 +1,31 @@
-import { useState } from 'react'
-import { ASSETS } from '#/lib/assets'
+import { useState } from "react";
+import { ASSETS } from "#/lib/assets";
+import ActionButton from "./ui/ActionButton";
 
 export default function Footer() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState("");
 
   const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    alert(`Subscribed from footer: ${email}`)
-    setEmail('')
-  }
+    e.preventDefault();
+    alert(`Subscribed from footer: ${email}`);
+    setEmail("");
+  };
 
   return (
-    <footer className="relative w-full bg-[#1f1f1f] text-[#fbfbfb] pt-20 pb-40 overflow-hidden" id="footer">
+    <footer
+      className="relative w-full bg-[#1f1f1f] text-[#fbfbfb] pt-20 pb-40 overflow-hidden"
+      id="footer"
+    >
       <div className="w-full max-w-[1728px] mx-auto px-6 md:px-[54px] flex flex-col lg:flex-row gap-16 justify-between items-start">
-        
         {/* Left Side: Footer Newsletter */}
         <div className="w-full lg:w-[450px] flex flex-col gap-6">
           <p className="font-sans font-medium text-lg md:text-xl text-neutral-300">
             Subscribe to receive updates, new drops, and special offers.
           </p>
-          <form onSubmit={handleSubscribe} className="w-full flex flex-col gap-6 items-start">
+          <form
+            onSubmit={handleSubscribe}
+            className="w-full flex flex-col gap-6 items-start"
+          >
             <div className="w-full border-b border-[#fbfbfb] pb-2">
               <input
                 type="email"
@@ -30,18 +36,14 @@ export default function Footer() {
                 className="w-full bg-transparent border-none outline-none font-sans font-medium text-lg md:text-xl text-[#fbfbfb] placeholder-neutral-500 lowercase"
               />
             </div>
-            
-            <button
-              type="submit"
-              className="inline-flex items-center gap-4 px-[30px] py-[12px] border border-[#fbfbfb] rounded-[2px] font-sans font-medium text-sm md:text-base text-[#fbfbfb] hover:bg-[#fbfbfb] hover:text-[#1f1f1f] transition-all group duration-300 cursor-pointer"
-            >
-              <span>Submit</span>
-              <img
-                src={ASSETS.subscribe.arrowRight}
-                alt="Arrow"
-                className="w-4 h-4 rotate-90 object-contain invert-0 group-hover:translate-x-1.5 transition-transform"
-              />
-            </button>
+
+            <ActionButton
+              label="Submit"
+              variant="light"
+              iconSrc={ASSETS.subscribe.arrowRight}
+              iconRotation="rotate-90"
+              hoverTranslate="x"
+            />
           </form>
         </div>
 
@@ -53,11 +55,43 @@ export default function Footer() {
               GENERAL
             </h4>
             <ul className="flex flex-col gap-4 font-sans font-medium text-base md:text-lg text-neutral-300">
-              <li><a href="#about" className="hover:text-white transition-colors">about</a></li>
-              <li><a href="#products" className="hover:text-white transition-colors">products</a></li>
-              <li><a href="#new-arrival" className="hover:text-white transition-colors">new arrival</a></li>
-              <li><a href="#best-seller" className="hover:text-white transition-colors">best seller</a></li>
-              <li><a href="#location" className="hover:text-white transition-colors">location</a></li>
+              <li>
+                <a href="#about" className="hover:text-white transition-colors">
+                  about
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#products"
+                  className="hover:text-white transition-colors"
+                >
+                  products
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#new-arrival"
+                  className="hover:text-white transition-colors"
+                >
+                  new arrival
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#best-seller"
+                  className="hover:text-white transition-colors"
+                >
+                  best seller
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#location"
+                  className="hover:text-white transition-colors"
+                >
+                  location
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -67,8 +101,19 @@ export default function Footer() {
               SUPPORT
             </h4>
             <ul className="flex flex-col gap-4 font-sans font-medium text-base md:text-lg text-neutral-300">
-              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">contact</a></li>
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  className="hover:text-white transition-colors"
+                >
+                  contact
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -78,7 +123,11 @@ export default function Footer() {
               TERMS
             </h4>
             <ul className="flex flex-col gap-4 font-sans font-medium text-base md:text-lg text-neutral-300">
-              <li><a href="#terms" className="hover:text-white transition-colors">terms</a></li>
+              <li>
+                <a href="#terms" className="hover:text-white transition-colors">
+                  terms
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -93,7 +142,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
       </div>
 
       {/* Gigantic Branding Text (Bottom Overlay) */}
@@ -103,5 +151,5 @@ export default function Footer() {
         </h3>
       </div>
     </footer>
-  )
+  );
 }

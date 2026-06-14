@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { ASSETS } from '#/lib/assets'
 import ProductCard from './ProductCard'
+import ActionButton from './ui/ActionButton'
 
 export default function NewArrival() {
   const [activeTab, setActiveTab] = useState<'MAN' | 'WOMAN' | 'KIDS'>('MAN')
@@ -98,17 +99,15 @@ export default function NewArrival() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="w-full flex justify-center mt-10 md:mt-12"
         >
-          <a
+          <ActionButton
+            label="All Products"
             href="#products"
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-[#1f1f1f] font-sans font-medium text-[16px] md:text-[18px] text-[#1f1f1f] hover:bg-[#1f1f1f] hover:text-[#fbfbfb] transition-all duration-300 group"
-          >
-            <span>All Products</span>
-            <img
-              src={ASSETS.newArrival.arrowRight}
-              alt="Arrow Right"
-              className="w-4 h-4 object-contain rotate-90 group-hover:translate-x-1.5 transition-transform filter invert-[12%] sepia-[11%] saturate-[0%] group-hover:invert-0"
-            />
-          </a>
+            iconSrc={ASSETS.newArrival.arrowRight}
+            variant="dark"
+            iconRotation="rotate-90"
+            hoverTranslate="x"
+            className="px-8 py-4"
+          />
         </motion.div>
       </div>
     </section>

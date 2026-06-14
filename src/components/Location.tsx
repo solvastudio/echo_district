@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ASSETS } from '#/lib/assets'
+import ActionButton from './ui/ActionButton'
 
 export default function Location() {
   return (
@@ -24,19 +25,16 @@ export default function Location() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <a
+            <ActionButton
+              label="View Location"
               href="https://maps.google.com"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-4 px-[30px] py-[15px] border border-[#fbfbfb] rounded-[2px] font-sans font-medium text-base md:text-xl text-[#fbfbfb] hover:bg-[#fbfbfb] hover:text-[#1f1f1f] transition-all group duration-300 cursor-pointer"
-            >
-              <span>View Location</span>
-              <img
-                src={ASSETS.subscribe.arrowRight}
-                alt="Arrow"
-                className="w-4 h-4 rotate-90 object-contain invert-0 group-hover:translate-x-1.5 transition-transform"
-              />
-            </a>
+              iconSrc={ASSETS.subscribe.arrowRight}
+              variant="light"
+              iconRotation="rotate-90"
+              hoverTranslate="x"
+            />
           </motion.div>
         </div>
 

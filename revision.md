@@ -1,60 +1,145 @@
-# Dokumen Revisi: Penyesuaian Ukuran Card & Handling Ruang Kosong (UX)
+# Rencana Perbaikan: Solusi Modal Quick View Terhalang Header (React Portal) & Tombol Close Lebih Jelas
 
-## Latar Belakang & Tujuan
-Terdapat dua objektif utama dalam revisi ini:
-1. **Konsistensi Ukuran:** Menyamakan ukuran card pada section `NewArrival` agar sama persis dengan section `BestSeller` (`What Everyone’s Wearing`) di semua ukuran layar (Mobile, Tablet, Desktop).
-2. **Handling Ruang Kosong UX:** Mengatasi masalah visual dimana card dengan nama produk pendek memiliki banyak ruang hitam (empty space) karena dipaksa menyamai tinggi card lain yang memiliki nama produk sangat panjang.
-
----
-
-## Langkah-Langkah Implementasi (Sangat Detail)
-
-*Perhatian Junior Developer / AI Model: Ikuti instruksi ini secara berurutan untuk hasil yang sempurna.*
-
-### Bagian 1: Menyamakan Ukuran Card New Arrival dengan Best Seller
-
-Buka file `src/components/NewArrival.tsx`. Kita akan mengadopsi struktur class dari `BestSeller.tsx`.
-
-1. **Modifikasi Container Utama (Grid/Flex Layout):**
-   Cari elemen pembungkus list produk (di bawah komentar `{/* Product Grid / Horizontal Scroll */}`).
-   - **HAPUS** class ini: `className="w-full overflow-x-auto flex items-stretch sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 pb-6 sm:pb-0 snap-x snap-mandatory no-scrollbar"`
-   - **GANTI** dengan class dari Best Seller:
-     `className="flex overflow-x-auto items-stretch gap-4 pb-6 snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-x-visible md:pb-0 md:snap-none md:gap-6 lg:gap-8 w-full"`
-   *(Catatan: Perubahan utama ada pada breakpoint `md:grid` alih-alih `sm:grid`, serta penyesuaian gap).*
-
-2. **Modifikasi Wrapper Item Card (Motion Div):**
-   Cari elemen `<motion.div>` yang membungkus komponen `<ProductCard />` di dalam loop `.map()`.
-   - **HAPUS** class ini: `className="min-w-[75vw] sm:min-w-0 snap-center flex-none sm:flex-initial flex flex-col h-full"`
-   - **GANTI** dengan class dari Best Seller:
-     `className="min-w-[260px] w-[75%] md:w-auto md:min-w-0 snap-center shrink-0 flex flex-col h-full"`
-   *(Catatan: Ini akan memastikan lebar card di layar mobile persis sama dengan Best Seller).*
+Dokumen ini berisi panduan teknis yang sangat mendetail untuk menyelesaikan masalah UI/UX pada modal Quick View:
+1. **Modal terhalang oleh Header**: Masalah ini disebabkan oleh pembentukan *Stacking Context* lokal oleh elemen pembungkus `motion.div` di parent component (`NewArrival.tsx`, `BestSeller.tsx`), sehingga properti `z-[100]` pada modal kalah dibanding `z-50` milik Header yang berada di level root. Solusinya adalah memindahkan modal ke level root menggunakan **React Portal**.
+2. **Tombol Close (X) Kurang Jelas & Terpotong**: Memperbaiki styling tombol agar lebih menonjol dan memastikan tidak terpotong setelah masalah stacking context selesai.
 
 ---
 
-### Bagian 2: Saran & Implementasi Handling Ruang Kosong (UX)
+## 1. Analisis Teknis & Solusi
 
-**Masalah:** 
-Ketika kita memaksa semua card memiliki tinggi yang sama (`items-stretch` dan `flex-1`), card dengan nama pendek akan merender background gelap (banner) yang sangat tinggi menyisakan banyak area kosong jika disebelahnya ada card dengan nama 3-4 baris.
+### Stacking Context & React Portal
+Elemen pembungkus di `NewArrival.tsx` memiliki animasi framer-motion (`layout`, `opacity`, `y`). Properti-properti ini secara otomatis membuat *stacking context* baru di browser. Akibatnya, elemen `fixed z-[100]` di dalamnya tidak akan diukur relatif terhadap seluruh layar (viewport), melainkan relatif terhadap kontainer pembungkusnya yang berada di bawah Header.
 
-**Solusi UX Terbaik: Line-Clamp & Tooltip**
-Daripada membiarkan teks membungkus (wrap) tanpa batas, praktik terbaik di e-commerce adalah **membatasi jumlah maksimal baris** (misal: 2 baris) dan memotong sisanya dengan elipsis (`...`). Pengguna tetap dapat melihat nama lengkap saat melakukan *hover* (menggunakan atribut `title`).
+Dengan **React Portal** (`createPortal`), kita merender JSX modal secara fisik langsung di bawah `<body>` (root dokumen), sehingga modal benar-benar lepas dari stacking context komponen induknya dan dapat tampil di atas Header secara sempurna.
 
-**Langkah Implementasi Solusi UX:**
+---
 
-Buka file `src/components/ProductCard.tsx` dan ikuti instruksi berikut:
+## 2. Langkah-langkah Perbaikan Detail
 
-1. **Batasi Baris Judul dengan Line-Clamp:**
-   Pada elemen `<span>` yang merender `{title}`, pastikan class-nya diperbarui untuk menggunakan utilitas line-clamp dari Tailwind.
-   - **Cari:** `break-words w-full sm:w-auto flex-1 leading-snug`
-   - **Ganti/Tambahkan menjadi:** `line-clamp-2 break-words w-full sm:w-auto flex-1 leading-snug`
-   *(Atribut `line-clamp-2` akan memotong teks pada baris ke-2 dengan titik-titik `...`)*
+Buka file **`src/components/ProductCard.tsx`** dan lakukan langkah-barang berikut:
 
-2. **Tambahkan Tooltip Bawaan Browser:**
-   Tambahkan atribut HTML `title={title}` pada elemen judul tersebut, agar saat kursor diarahkan ke judul yang terpotong, browser akan memunculkan pop-up kecil berisi nama lengkap.
-   - **Contoh kode:** 
-     `<span title={title} className="font-sans font-semibold text-[14px] lg:text-[16px] tracking-[1px] lg:tracking-[1.5px] uppercase text-left line-clamp-2 break-words w-full sm:w-auto flex-1 leading-snug">{title}</span>`
+### Langkah 1: Tambahkan Import `createPortal`
+Tambahkan import `createPortal` dari `react-dom` di bagian atas file.
+```tsx
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom"; // <-- Tambahkan ini
+import { motion, AnimatePresence } from "motion/react";
+import { X, Check } from "lucide-react";
+```
 
-3. **(Opsional) Kunci Minimal Tinggi Banner:**
-   Jika ingin memastikan semua card tetap memiliki proporsi proporsional meskipun dipotong di baris ke-2, biarkan parent container banner tetap memiliki `min-h-[60px] flex-1`. Ini menjamin keseragaman tanpa memanjangkan banner hingga tak terhingga.
+### Langkah 2: Tambahkan State `mounted` untuk Menghindari Isu SSR (Hydration)
+Karena aplikasi menggunakan TanStack Start (SSR), objek global `document` tidak tersedia di sisi server. Kita harus memastikan portal hanya dirender di sisi klien (*hydration safe*).
 
-Dengan kombinasi ini, card akan tetap konsisten tingginya, responsive di semua layar, dan tidak menyisakan lautan ruang kosong hitam di bawah produk bernama pendek.
+Di awal fungsi `ProductCard`, tambahkan state `mounted`:
+```tsx
+export default function ProductCard({
+  image,
+  title,
+  price,
+  delay = 0,
+}: ProductCardProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState("M");
+  const [isAdded, setIsAdded] = useState(false);
+  const [mounted, setMounted] = useState(false); // <-- Tambahkan ini
+
+  // Tambahkan useEffect untuk menandai ketika komponen sudah ter-mount di client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Keyboard navigation & body scroll lock (yang sudah ada)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+```
+
+### Langkah 3: Bungkus Modal dengan `createPortal`
+Bungkus bagian JSX modal `<AnimatePresence>` (atau elemen di dalamnya) dengan logika portal. Kita meletakkan `createPortal` di dalam `<AnimatePresence>` agar animasi keluar (*exit animation*) framer-motion tetap berjalan normal.
+
+**Sebelumnya:**
+```tsx
+      {/* Quick View Modal */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            ...
+          >
+            ...
+          </motion.div>
+        )}
+      </AnimatePresence>
+```
+
+**Ubah menjadi:**
+```tsx
+      {/* Quick View Modal */}
+      <AnimatePresence>
+        {isOpen && mounted && typeof document !== "undefined"
+          ? createPortal(
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[100] flex items-center justify-center p-4 cursor-default"
+                onClick={() => setIsOpen(false)}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                  transition={{ type: "spring", duration: 0.5 }}
+                  className="bg-[#1c1c1c] text-[#fbfbfb] border border-neutral-800 rounded-lg p-6 max-w-2xl w-full relative max-h-[95vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Close Button */}
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    className="absolute top-4 right-4 bg-neutral-800 text-[#fbfbfb] hover:bg-red-600 transition-colors duration-200 p-2 rounded-full shadow-lg z-25 flex items-center justify-center cursor-pointer border border-neutral-700/50"
+                    aria-label="Close modal"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  {/* Product Image */}
+                  <div className="bg-[#dfdede] rounded-md overflow-hidden aspect-[3/4] flex items-center justify-center p-6">
+                    <img src={image} alt={title} className="w-full h-full object-contain" />
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="flex flex-col justify-between h-full py-2">
+                    {/* ... sisa konten info produk yang sudah ada ... */}
+                  </div>
+                </motion.div>
+              </motion.div>,
+              document.body
+            )
+          : null}
+      </AnimatePresence>
+```
+
+---
+
+## 3. Verifikasi & Pengujian
+
+1. **Jalankan Aplikasi**: Pastikan server lokal berjalan (`npm run dev`).
+2. **Pemicu Modal**: Klik tombol "Quick View" pada salah satu produk di section mana saja (New Arrival / Best Seller).
+3. **Verifikasi Posisi Layer**:
+   - Modal harus menutupi Header navigasi hitam secara keseluruhan.
+   - Scroll bar pada body utama harus terkunci (tidak bisa di-scroll saat modal aktif).
+4. **Verifikasi Tombol Close**:
+   - Tombol close X di pojok kanan atas modal harus memiliki warna latar belakang kontras abu-abu gelap solid (`bg-neutral-800`) dengan border tipis.
+   - Saat diarahkan kursor (hover), tombol tersebut harus berubah menjadi merah (`hover:bg-red-600`) dengan halus.
+   - Menekan tombol tersebut atau area luar modal harus menutup modal secara instan dengan animasi memudar (*fade-out*).

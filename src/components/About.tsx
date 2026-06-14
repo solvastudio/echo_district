@@ -34,7 +34,7 @@ export default function About() {
             <img
               src={ASSETS.about.arrowRight}
               alt="Arrow Right"
-              className="w-[18px] h-[10px] object-contain rotate-90 group-hover:translate-x-1.5 transition-transform filter invert-[12%] sepia-[11%] saturate-[0%] hue-rotate-[180deg] brightness-[95%] contrast-[95%] group-hover:invert-0"
+              className="w-4 h-4 object-contain rotate-90 group-hover:translate-x-1.5 transition-transform filter invert-0 group-hover:invert sepia-11 saturate-[0%] hue-rotate-[180deg] brightness-[95%] contrast-[95%] "
             />
           </a>
         </motion.div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { X, Check } from "lucide-react";
 
@@ -18,6 +19,11 @@ export default function ProductCard({
   const [isOpen, setIsOpen] = useState(false);
   const [selectedSize, setSelectedSize] = useState("M");
   const [isAdded, setIsAdded] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Keyboard navigation & body scroll lock
   useEffect(() => {
@@ -52,7 +58,7 @@ export default function ProductCard({
         className="flex flex-col relative w-full h-full group cursor-pointer overflow-hidden rounded-[2px]"
       >
         {/* Product Image Container */}
-        <div className="bg-[#dfdede] overflow-hidden relative aspect-[3/4] w-full flex items-center justify-center p-4 md:p-6">
+        <div className="bg-[#dfdede] overflow-hidden relative aspect-3/4 w-full flex items-center justify-center p-4 md:p-6">
           <img
             src={image}
             alt={title}
@@ -74,93 +80,98 @@ export default function ProductCard({
       </motion.div>
 
       {/* Quick View Modal */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-default"
-            onClick={() => setIsOpen(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: "spring", duration: 0.5 }}
-              className="bg-[#1c1c1c] text-[#fbfbfb] border border-neutral-800 rounded-lg p-6 max-w-2xl w-full relative max-h-[95vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors duration-200 p-1.5 rounded-full hover:bg-neutral-800/50 z-25"
-                aria-label="Close modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      {mounted && typeof document !== "undefined"
+        ? createPortal(
+            <AnimatePresence>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[100] flex items-center justify-center p-4 cursor-default"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                    transition={{ type: "spring", duration: 0.5 }}
+                    className="bg-[#1c1c1c] text-[#fbfbfb] border border-neutral-800 rounded-lg p-6 max-w-2xl w-full relative max-h-[95vh] overflow-y-auto flex flex-col md:grid md:grid-cols-2 gap-6"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {/* Close Button */}
+                    <button
+                      onClick={() => setIsOpen(false)}
+                      className="absolute top-4 right-4 bg-neutral-800 text-[#fbfbfb] hover:bg-red-600 transition-colors duration-200 p-2 rounded-full shadow-lg z-25 flex items-center justify-center cursor-pointer border border-neutral-700/50"
+                      aria-label="Close modal"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
 
-              {/* Product Image */}
-              <div className="bg-[#dfdede] rounded-md overflow-hidden aspect-[3/4] flex items-center justify-center p-6">
-                <img src={image} alt={title} className="w-full h-full object-contain" />
-              </div>
+                    {/* Product Image */}
+                    <div className="bg-[#dfdede] rounded-md overflow-hidden aspect-[3/4] flex items-center justify-center p-6">
+                      <img src={image} alt={title} className="w-full h-full object-contain" />
+                    </div>
 
-              {/* Product Info */}
-              <div className="flex flex-col justify-between h-full py-2">
-                <div>
-                  <h3 className="font-sans font-bold text-xl md:text-2xl uppercase tracking-wider mb-2 pr-6">{title}</h3>
-                  <p className="font-sans font-semibold text-lg text-neutral-400 mb-6">{price}</p>
-                  
-                  <p className="text-sm text-neutral-300 font-light mb-6 leading-relaxed">
-                    Designed with premium quality fabric, highlighting durability and style. Matches perfectly with any casual or street style outfit, offering maximum comfort all day long.
-                  </p>
+                    {/* Product Info */}
+                    <div className="flex flex-col justify-between md:h-full py-2">
+                      <div>
+                        <h3 className="font-sans font-bold text-xl md:text-2xl uppercase tracking-wider mb-2 pr-6">{title}</h3>
+                        <p className="font-sans font-semibold text-lg text-neutral-400 mb-6">{price}</p>
+                        
+                        <p className="text-sm text-neutral-300 font-light mb-6 leading-relaxed">
+                          Designed with premium quality fabric, highlighting durability and style. Matches perfectly with any casual or street style outfit, offering maximum comfort all day long.
+                        </p>
 
-                  {/* Size Selector */}
-                  <div className="mb-8">
-                    <span className="text-xs uppercase tracking-wider text-neutral-500 block mb-3 font-semibold">Select Size</span>
-                    <div className="flex gap-2.5">
-                      {["S", "M", "L", "XL"].map((size) => (
+                        {/* Size Selector */}
+                        <div className="mb-8">
+                          <span className="text-xs uppercase tracking-wider text-neutral-500 block mb-3 font-semibold">Select Size</span>
+                          <div className="flex gap-2.5">
+                            {["S", "M", "L", "XL"].map((size) => (
+                              <button
+                                key={size}
+                                onClick={() => setSelectedSize(size)}
+                                className={`w-11 h-11 border text-sm font-semibold rounded-[2px] transition-all duration-200 ${
+                                  selectedSize === size
+                                    ? "border-[#fbfbfb] bg-[#fbfbfb] text-[#1f1f1f]"
+                                    : "border-neutral-700 bg-transparent text-neutral-400 hover:border-neutral-400 hover:text-[#fbfbfb]"
+                                }`}
+                              >
+                                {size}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Add to Cart Button */}
+                      <div>
                         <button
-                          key={size}
-                          onClick={() => setSelectedSize(size)}
-                          className={`w-11 h-11 border text-sm font-semibold rounded-[2px] transition-all duration-200 ${
-                            selectedSize === size
-                              ? "border-[#fbfbfb] bg-[#fbfbfb] text-[#1f1f1f]"
-                              : "border-neutral-700 bg-transparent text-neutral-400 hover:border-neutral-400 hover:text-[#fbfbfb]"
+                          onClick={handleAddToCart}
+                          className={`w-full py-4 rounded-[2px] font-sans font-semibold text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 ${
+                            isAdded
+                              ? "bg-emerald-600 text-white"
+                              : "bg-[#fbfbfb] text-[#1f1f1f] hover:bg-neutral-200"
                           }`}
                         >
-                          {size}
+                          {isAdded ? (
+                            <>
+                              <Check className="w-4 h-4" />
+                              <span>Added to Cart</span>
+                            </>
+                          ) : (
+                            <span>Add to Cart</span>
+                          )}
                         </button>
-                      ))}
+                      </div>
                     </div>
-                  </div>
-                </div>
-
-                {/* Add to Cart Button */}
-                <div>
-                  <button
-                    onClick={handleAddToCart}
-                    className={`w-full py-4 rounded-[2px] font-sans font-semibold text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 ${
-                      isAdded
-                        ? "bg-emerald-600 text-white"
-                        : "bg-[#fbfbfb] text-[#1f1f1f] hover:bg-neutral-200"
-                    }`}
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>Added to Cart</span>
-                      </>
-                    ) : (
-                      <span>Add to Cart</span>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  </motion.div>
+                </motion.div>
+              )}
+            </ AnimatePresence>,
+            document.body
+          )
+        : null}
     </>
   );
 }
